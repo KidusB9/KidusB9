@@ -95,7 +95,7 @@ def header(c, narrow):
     pad = 40 if narrow else 56
     b = []
     if narrow:
-        h = 1010
+        h = 1118
         b += [text(pad, 104, "Kidus Berhanu", 74, c["ink"], 600),
               text(pad, 154, "Senior Systems Engineer", 34, c["sub"]),
               text(pad, 222, "I build AI, iPhone and trading", 34, c["ink"], 500),
@@ -105,12 +105,11 @@ def header(c, narrow):
         for f in facts:
             b += [line(pad, y, w - pad, y, c["line"]),
                   text(pad, y + 78, f["figure"], 60, c["mark"], 600),
-                  text(pad, y + 120, f["label"][0] + " " + f["label"][1], 26, c["ink"]),
-                  text(pad, y + 154, f["label"][2], 26, c["ink"]),
-                  text(pad, y + 190, f["project"], 25, c["sub"])]
-            y += 216
+                  *[text(pad, y + 120 + k * 34, t, 26, c["ink"]) for k, t in enumerate(f["label"])],
+                  text(pad, y + 226, f["project"], 25, c["sub"])]
+            y += 252
     else:
-        h = 470
+        h = 498
         b += [text(pad, 118, "Kidus Berhanu", 84, c["ink"], 600),
               text(pad, 166, "Senior Systems Engineer", 32, c["sub"]),
               text(pad, 226, "I build AI, iPhone and trading software, and publish how well it works.", 28, c["ink"], 500)]
@@ -120,8 +119,8 @@ def header(c, narrow):
             x = pad + i * (cw + gap)
             b += [line(x, 266, x + cw, 266, c["line"]),
                   text(x, 330, f["figure"], 56, c["mark"], 600)]
-            b += [text(x, 364 + k * 27, t, 20, c["ink"]) for k, t in enumerate((f["label"][0] + " " + f["label"][1], f["label"][2]))]
-            b.append(text(x, 428, f["project"], 20, c["sub"]))
+            b += [text(x, 364 + k * 27, t, 20, c["ink"]) for k, t in enumerate(f["label"])]
+            b.append(text(x, 455, f["project"], 20, c["sub"]))
     return svg(w, h, b, c, "Kidus Berhanu, Senior Systems Engineer")
 
 
@@ -137,11 +136,11 @@ def tribe(c, narrow):
         b += [text(pad, 70, "It picks the right word 95% of", 38, c["ink"], 600),
               text(pad, 116, "the time", 38, c["ink"], 600),
               text(pad, 160, "Four possible words, so guessing gets 25%.", 27, c["sub"]),
-              text(pad, 196, "Dots are people, the line is their average.", 27, c["sub"])]
+              text(pad, 196, "Each dot is a person, the line the average.", 27, c["sub"])]
         x0, x1, y, step, h = pad + 6, w - pad - 6, 316, 138, 706
     else:
         b += [text(pad, 74, "It picks the right word 95% of the time", 36, c["ink"], 600),
-              text(pad, 112, "There are four possible words, so guessing gets 25%. Dots are people, the line is their average.", 23, c["sub"])]
+              text(pad, 112, "How often it picked the right one of four words. Each dot is one person, the short line the average.", 23, c["sub"])]
         x0, x1, y, step, h = 440, 1010, 200, 84, 486
     X = lambda v: x0 + (x1 - x0) * v / 100
     first, last = y, y + step * (len(rows) - 1)
@@ -150,7 +149,7 @@ def tribe(c, narrow):
     spans = [(y + i * step - 24, y + i * step + 24) for i in range(len(rows))] if narrow else [(top, bottom)]
     b += [line(X(d["chance"]), t, X(d["chance"]), u, c["sub"], 2.5, "3 6") for t, u in spans]
     small = 25 if narrow else 20
-    b.append(text(X(25), bottom + small + 6, "guessing, 25%", small, c["sub"], 400, "middle"))
+    b.append(text(X(25), bottom + small + 6, "guessing gets 25%", small, c["sub"], 400, "middle"))
     b.append(text(X(100), bottom + small + 6, "100%", small, c["sub"], 400, "end" if narrow else "middle"))
     for i, r in enumerate(rows):
         yy = y + i * step
@@ -192,8 +191,8 @@ def omni(c, narrow):
     right = [("in", 52, .72), ("out", 90, .6), ("in", 128, .5), ("out", 166, .78)]
     if narrow:
         h = 740
-        b += [text(pad, 70, "Two phones talk directly", 38, c["ink"], 600),
-              text(pad, 114, "No internet, no server and no account.", 27, c["sub"])]
+        b += [text(pad, 70, "Straight from phone to phone", 38, c["ink"], 600),
+              text(pad, 114, "No internet and no account needed.", 27, c["sub"])]
         pw, ph, py = 150, 232, 156
         b += phone(pad + 20, py, pw, ph, c, left) + phone(w - pad - 20 - pw, py, pw, ph, c, right)
         a, z, my = pad + 20 + pw + 16, w - pad - 20 - pw - 16, py + ph / 2
@@ -208,8 +207,8 @@ def omni(c, narrow):
             y += 98
     else:
         h = 440
-        b += [text(pad, 74, "Two phones talk directly, with no server between them", 36, c["ink"], 600),
-              text(pad, 112, "It needs no internet and no account. This is how what you send is protected:", 23, c["sub"])]
+        b += [text(pad, 74, "Messages go straight from phone to phone, with no internet", 36, c["ink"], 600),
+              text(pad, 112, "You don't need an account either. This is how each thing you send is protected:", 23, c["sub"])]
         pw, ph, py = 150, 232, 160
         lx, rx = pad, w - pad - pw
         b += phone(lx, py, pw, ph, c, left) + phone(rx, py, pw, ph, c, right)
@@ -232,36 +231,36 @@ def kalshi(c, narrow):
     b = []
     if narrow:
         h = 836
-        b += [text(pad, 70, "The market still forecasts", 38, c["ink"], 600),
-              text(pad, 116, "better than my models", 38, c["ink"], 600),
-              text(pad, 160, "So none of these models trades real money.", 27, c["sub"]),
-              text(pad, 196, "Average error, so a shorter bar is better.", 27, c["sub"])]
+        b += [text(pad, 70, "Market prices still predict", 38, c["ink"], 600),
+              text(pad, 116, "better than my AI models", 38, c["ink"], 600),
+              text(pad, 160, "So they only practice, with no real money.", 27, c["sub"]),
+              text(pad, 196, "Shorter bars mean better predictions.", 27, c["sub"])]
         x0, x1, y, step, size, ky = pad, w - pad - 90, 310, 164, 25, 250
     else:
         h = 560
-        b += [text(pad, 74, "The market still forecasts better than my models", 36, c["ink"], 600),
-              text(pad, 112, "So none of these models trades real money. Bars show the average error: shorter is better.", 23, c["sub"])]
+        b += [text(pad, 74, "Market prices still predict better than my AI models", 36, c["ink"], 600),
+              text(pad, 112, "So they only practice, and other strategies place the real trades. Shorter bars are better.", 23, c["sub"])]
         x0, x1, y, step, size, ky = 440, 1060, 218, 104, 20, 160
     X = lambda v: x0 + (x1 - x0) * v / top_v
     kx = x0
-    for word, col in (("market price", c["dot"]), ("my model", c["mark"])):
+    for word, col in (("market's error", c["dot"]), ("my model's error", c["mark"])):
         b += [f'<rect x="{kx:.1f}" y="{ky-size*.75:.1f}" width="{size:.1f}" height="{size*.8:.1f}" rx="3" fill="{col}"/>',
               text(kx + size * 1.45, ky, word, size, c["sub"])]
         kx += size * 1.45 + FACE[400].width(word, size) + 34
     for i, r in enumerate(rows):
         yy = y + i * step
         if narrow:
-            b += [text(pad, yy, r["name"], 28, c["ink"], 500), text(w - pad, yy, f'{r["n"]:,} forecasts', 25, c["sub"], 400, "end")]
+            b += [text(pad, yy, r["name"], 28, c["ink"], 500), text(w - pad, yy, f'{r["n"]:,} predictions', 25, c["sub"], 400, "end")]
             t, bh = yy + 20, 34
         else:
             b += [text(pad, yy - 2, r["name"], 24, c["ink"], 500), text(pad, yy + 23, r["how"], 20, c["sub"]),
-                  text(pad, yy + 47, f'{r["n"]:,} forecasts', 20, c["sub"])]
+                  text(pad, yy + 47, f'{r["n"]:,} predictions', 20, c["sub"])]
             t, bh = yy - 20, 28
         for k, (v, col, wt, ink) in enumerate(((r["market"], c["dot"], 500, c["ink"]), (r["mine"], c["mark"], 600, c["mark"]))):
             top = t + k * (bh + 4)
             b += [f'<rect x="{x0}" y="{top}" width="{X(v)-x0:.1f}" height="{bh}" rx="4" fill="{col}"/>',
                   text(X(v) + 12, top + bh / 2 + size * .36, f"{v:.3f}", size, ink, wt)]
-    b.append(text(pad, h - 34, f'Brier score, the usual measure of forecast error, on {d["as_of"]}.' if not narrow else f'Brier score, {d["as_of"]}.', 25 if narrow else 20, c["sub"]))
+    b.append(text(pad, h - 34, f'An error of 0 would mean every prediction was perfect. Scores on {d["as_of"]}.' if not narrow else f'An error of 0 is perfect. {d["as_of"]}.', 25 if narrow else 20, c["sub"]))
     return svg(w, h, b, c, "Forecast error of the market price and of my models")
 
 
@@ -285,13 +284,13 @@ def thrifthand(c, narrow):
     b = []
     if narrow:
         h = 672
-        b += [text(pad, 70, "You decide when it asks first", 38, c["ink"], 600),
-              text(pad, 114, "Three permission levels.", 27, c["sub"])]
+        b += [text(pad, 70, "You choose when it asks you", 38, c["ink"], 600),
+              text(pad, 114, "Three settings, from careful to hands-off.", 27, c["sub"])]
         cols, head, y, step, size = [pad + 75 + i * 150 for i in range(4)], 172, 276, 142, 23
     else:
         h = 470
-        b += [text(pad, 74, "You decide when it asks first", 36, c["ink"], 600),
-              text(pad, 112, "What happens at each kind of step, for each of the three permission levels.", 23, c["sub"])]
+        b += [text(pad, 74, "You choose when it has to ask you first", 36, c["ink"], 600),
+              text(pad, 112, "There are three settings. Each row shows what it may do on its own, and when it stops to ask.", 23, c["sub"])]
         cols, head, y, step, size = [500 + i * 194 for i in range(4)], 170, 254, 78, 21
     for x, (one, two) in zip(cols, d["steps"]):
         b += [text(x, head, one, size, c["ink"], 500, "middle"), text(x, head + size * 1.25, two, size, c["ink"], 500, "middle")]

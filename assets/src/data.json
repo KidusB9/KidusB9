@@ -1,10 +1,10 @@
 {
   "header": {
-    "source": "95.2%: results/muscle/minirocket.json in github.com/KidusB9/tribe-bci. 0 servers: c-architecture.dita in github.com/KidusB9/omni-mesh-dita. 1,004: kalshi.total.settled in record.json of December 30, 2026, in github.com/KidusB9/kalshi-quant-research",
+    "source": "95.2%: results/muscle/minirocket.json in github.com/KidusB9/tribe-bci. No internet: r-permissions.dita and c-architecture.dita in github.com/KidusB9/omni-mesh-dita. 1,004: kalshi.total.settled in record.json of December 30, 2026, in github.com/KidusB9/kalshi-quant-research",
     "facts": [
-      {"figure": "95.2%", "label": ["accuracy telling four spoken", "words", "apart, using two face sensors"], "project": "TRIBE BCI, 10 people"},
-      {"figure": "0 servers", "label": ["needed for people nearby to", "chat", "and call from their iPhones"], "project": "OMNI MESH, on the App Store"},
-      {"figure": "1,004", "label": ["real-money trading positions", "in my", "public record, losses included"], "project": "Kalshi, to Dec 30, 2026"}
+      {"figure": "95.2%", "label": ["of the time it knows which of four", "words a person said, from 2 sensors", "on the face. Guessing gets 25%."], "project": "TRIBE BCI, tested on 10 people"},
+      {"figure": "No internet", "label": ["needed to text and call people near", "you, from iPhone to iPhone, even", "where there is no signal."], "project": "OMNI MESH, on the App Store"},
+      {"figure": "1,004", "label": ["trades my software made with real", "money. I publish the results, losses", "included."], "project": "Kalshi trading, to Dec 30, 2026"}
     ]
   },
   "tribe": {
@@ -18,25 +18,25 @@
         "mean": 95.2,
         "people": [97.0, 99.2, 99.0, 99.2, 91.7, 90.7, 100.0, 79.0, 100.0, 96.7]
       },
-      {"name": "Said aloud, old method", "how": "the same 2 sensors", "mean": 86.0, "people": [88.0, 85.8, 88.0, 96.7, 75.0, 82.4, 89.2, 73.0, 98.3, 83.3]},
-      {"name": "Only imagined", "how": "128-sensor brain cap, average", "mean": 27.3}
+      {"name": "Said aloud, earlier method", "how": "the same 2 sensors", "mean": 86.0, "people": [88.0, 85.8, 88.0, 96.7, 75.0, 82.4, 89.2, 73.0, 98.3, 83.3]},
+      {"name": "Only imagined", "how": "not spoken, 128 brain sensors", "mean": 27.3}
     ]
   },
   "omni": {
     "source": "github.com/KidusB9/omni-mesh-dita: dita/concepts/c-identity-encryption.dita and c-architecture.dita",
     "layers": [
-      ["Profiles and posts", "signed, to prove who wrote them"],
+      ["Profiles and posts", "carry proof of who wrote them"],
       ["Chats", "only the other person can read them"],
-      ["Every connection", "encrypted between the two phones"]
+      ["Every connection", "scrambled on the way (encrypted)"]
     ]
   },
   "kalshi": {
     "source": "github.com/KidusB9/kalshi-quant-research: record.json, forecast_scores",
     "as_of": "Dec 30, 2026",
     "rows": [
-      {"name": "Trained pricing model", "n": 852937, "mine": 0.04638, "market": 0.04281, "how": "learned from past markets"},
-      {"name": "Practice model", "n": 7646, "mine": 0.242661, "market": 0.170069, "how": "picks trades, places none"},
-      {"name": "Language model", "n": 8062, "mine": 0.155753, "market": 0.070478, "how": "the AI behind chatbots"}
+      {"name": "Price model", "n": 852937, "mine": 0.04638, "market": 0.04281, "how": "learned from past results"},
+      {"name": "Practice trader", "n": 7646, "mine": 0.242661, "market": 0.170069, "how": "picks trades, spends nothing"},
+      {"name": "Chatbot-style AI", "n": 8062, "mine": 0.155753, "market": 0.070478, "how": "reads and reasons in words"}
     ]
   },
   "thrifthand": {
@@ -44,8 +44,8 @@
     "steps": [["Look at", "something"], ["Save a", "new file"], ["Send, buy", "or delete"], ["Type a", "password"]],
     "levels": [
       {"name": "Always ask", "how": "for full control", "cells": ["go", "ask", "ask", "you"]},
-      {"name": "Important decisions", "how": "the starting level", "lead": true, "cells": ["go", "go", "ask", "you"]},
-      {"name": "Bypass", "how": "only you can switch it on", "cells": ["go", "go", "go", "you"]}
+      {"name": "Important decisions", "how": "the starting setting", "lead": true, "cells": ["go", "go", "ask", "you"]},
+      {"name": "Bypass", "how": "you switch asking off", "cells": ["go", "go", "go", "you"]}
     ]
   }
 }

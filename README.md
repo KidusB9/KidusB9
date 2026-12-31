@@ -9,7 +9,7 @@
 
 I build software and measure whether it really works. The first three projects below are public, so you can check them yourself. The fourth is private and still being built.
 
-**[LinkedIn](https://linkedin.com/in/kidus-v)** &nbsp;·&nbsp; **[Email](mailto:kidus.ht@gmail.com)** &nbsp;·&nbsp; **[Book a call](https://calendly.com/kidus-ht)**
+**[LinkedIn](https://linkedin.com/in/kidus-v)** &nbsp;·&nbsp; **[Email](mailto:CidusBerhan@outlook.com)** &nbsp;·&nbsp; **[Book a call](https://calendly.com/kidus-ht)**
 
 ## TRIBE BCI
 

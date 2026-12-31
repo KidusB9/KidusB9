@@ -1,9 +1,11 @@
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/header-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
   <img src="assets/header-light.svg" width="100%" alt="Kidus Berhanu, Senior Systems Engineer. I build systems, then publish how well they hold up. Illustration: a running average settling as evidence adds up.">
 </picture>
+</p>
 
 I work across applied machine learning, iPhone apps and trading systems. Below are three projects, each with the evidence behind it, including the parts that don't work yet.
 
@@ -11,14 +13,16 @@ I work across applied machine learning, iPhone apps and trading systems. Below a
 
 ## TRIBE BCI
 
-Low-cost communication tools for people who cannot speak. Two stick-on electrodes beside the mouth pick out spoken words, answer yes or no, and spell out any message.
+Low-cost communication tools for people who cannot speak. Two stick-on electrodes beside the mouth tell four spoken words apart, which is enough to answer yes or no and spell out any message.
 
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tribe-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/tribe-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/tribe-dark.svg">
   <img src="assets/tribe-light.svg" width="100%" alt="Accuracy at telling four words apart on a recording day the model never saw, 10 people, chance 25%. Said aloud with two face electrodes: 95.2% with the new decoder, 86.0% with the earlier one. Only imagined, with a 128-channel EEG cap: 27.3%, close to chance.">
 </picture>
+</p>
 
 - **Yes or no answers are right 99.0% of the time**, on recordings from 10 people in a public dataset. It hasn't been tested live with patients yet.
 - **I corrected my own results.** Two evaluation errors had inflated the early numbers, so I fixed both and kept the [old tables](https://github.com/KidusB9/tribe-bci/blob/main/docs/EARLIER_RESULTS.md) on record.
@@ -30,12 +34,14 @@ Python, PyTorch, scikit-learn, FastAPI &nbsp;·&nbsp; **[Code and results](https
 
 An iPhone app, live on the App Store, that lets people close to each other meet, chat and call with no internet.
 
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/omni-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/omni-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/omni-dark.svg">
   <img src="assets/omni-light.svg" width="100%" alt="Two phones connected directly over Bluetooth and Wi-Fi, with no server, account or internet. Profiles and posts are signed with Ed25519, chats are sealed to one person with X25519 and XSalsa20-Poly1305, and every link is encrypted by Apple Multipeer Connectivity.">
 </picture>
+</p>
 
 - **Your identity stays on your phone.** Twelve recovery words create the keys, so there is no phone number, email address or password.
 - **The manual is engineered too.** One DITA source builds a help site and two PDFs through two publishing plugins I wrote, and GitHub Actions checks every push.
@@ -46,17 +52,19 @@ iOS, libsodium, DITA, XSL-FO, PowerShell &nbsp;·&nbsp; **[App Store](https://ap
 
 Automated trading on Kalshi, a US exchange for event contracts, run with real money and a public record.
 
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/kalshi-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/kalshi-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/kalshi-dark.svg">
   <img src="assets/kalshi-light.svg" width="100%" alt="Brier score of my forecasts against the market price on December 30, 2026, lower is better. Trained pricing model 0.046 against 0.043, practice model 0.243 against 0.170, language model 0.156 against 0.070. The market price is better in all three.">
 </picture>
+</p>
 
 - **Evidence decides what trades.** The rule is that a strategy gets real money only once the confidence interval on its settled results is above zero.
 - **The losses are public.** The record is republished almost every day, with wins, losses and the strategies I shut off. The trading code itself is private.
 
-Python, statistics, risk controls &nbsp;·&nbsp; **[Live record](https://kidusb9.github.io/kalshi-quant-research/)** &nbsp;·&nbsp; **[Research notes](https://github.com/KidusB9/kalshi-quant-research)**
+Python, async services, WebSocket and REST feeds &nbsp;·&nbsp; **[Live record](https://kidusb9.github.io/kalshi-quant-research/)** &nbsp;·&nbsp; **[Research notes](https://github.com/KidusB9/kalshi-quant-research)**
 
 ## Smaller projects
 
@@ -64,6 +72,6 @@ Python, statistics, risk controls &nbsp;·&nbsp; **[Live record](https://kidusb9
 |:--|:--|:--|
 | **[Credit limit model](https://github.com/KidusB9/Credit-Limit-and-Default-Rate-Prediction)** | Estimates a credit limit from income, debt and credit history | Python, scikit-learn, Gradio |
 | **[DeepSeek to PDF](https://github.com/KidusB9/DeepSeek-to-PDF-Chrome-and-Firefox-Extension-for-Easy-Chat-to-PDF-Conversion)** | Browser extension that saves a DeepSeek chat as a PDF, equations included | JavaScript, KaTeX, jsPDF |
-| **[BookSphere](https://github.com/KidusB9/BookSphere)** | Searches Google Books as you type and keeps a favourites list | Angular, TypeScript |
+| **[BookSphere](https://github.com/KidusB9/BookSphere)** | Searches Google Books as you type and keeps a favorites list | Angular, TypeScript |
 
 <sub>The charts are drawn from published results by [a script in this repository](assets/src/build.py). Each number's source is in [data.json](assets/src/data.json).</sub>

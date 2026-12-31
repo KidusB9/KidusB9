@@ -157,7 +157,7 @@ def tribe(c, narrow):
         b += [text(pad, 70, "Which of four words was it?", 38, c["ink"], 600),
               text(pad, 114, "Tested on a day the model never saw.", 27, c["sub"]),
               text(pad, 150, "One dot per person, 10 people.", 27, c["sub"])]
-        x0, x1, y, step, h = pad + 6, w - pad - 6, 268, 138, 706
+        x0, x1, y, step, h = pad + 6, w - pad - 6, 268, 138, 660
     else:
         b += [text(pad, 74, "Which of four words was it?", 36, c["ink"], 600),
               text(pad, 112, "Tested on a recording day the model never saw. One dot per person, 10 people.", 23, c["sub"])]

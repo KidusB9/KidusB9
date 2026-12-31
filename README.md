@@ -1,100 +1,69 @@
-# 💻 Senior Systems Engineer | Kidus Berhan
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/header-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Kidus Berhanu, Senior Systems Engineer. I build systems, then publish how well they hold up. Illustration: a running average settling as evidence adds up.">
+</picture>
 
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Space+Mono&size=28&duration=4000&pause=1000&color=20C997&center=true&vCenter=true&width=600&lines=AI+Engineer;AI%2FML+Specialist;Cloud+Architect;Open+Source+Contributor;Systems+Innovator" alt="Professional Header" />
-</div>
+I work across applied machine learning, iPhone apps and trading systems. Below are three projects, each with the evidence behind it, including the parts that don't work yet.
 
----
+**[LinkedIn](https://linkedin.com/in/kidus-v)** &nbsp;·&nbsp; **[Email](mailto:kidus.ht@gmail.com)** &nbsp;·&nbsp; **[Book a call](https://calendly.com/kidus-ht)**
 
-## 🛠️ Technical Expertise
+## TRIBE BCI
 
-### Core Technologies
-**Backend & Systems**  
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
+Low-cost communication tools for people who cannot speak. Two stick-on electrodes beside the mouth pick out spoken words, answer yes or no, and spell out any message.
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tribe-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/tribe-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tribe-dark.svg">
+  <img src="assets/tribe-light.svg" width="100%" alt="Accuracy at telling four words apart on a recording day the model never saw, 10 people, chance 25%. Said aloud with two face electrodes: 95.2% with the new decoder, 86.0% with the earlier one. Only imagined, with a 128-channel EEG cap: 27.3%, close to chance.">
+</picture>
 
-**Frontend & Mobile**  
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+- **Yes or no answers are right 99.0% of the time**, on recordings from 10 people in a public dataset. It hasn't been tested live with patients yet.
+- **I corrected my own results.** Two evaluation errors had inflated the early numbers, so I fixed both and kept the [old tables](https://github.com/KidusB9/tribe-bci/blob/main/docs/EARLIER_RESULTS.md) on record.
+- **Built on open work.** It grew from Meta's TRIBE v2 code. The decoders, speller and benchmark in `reverse_bci/` are mine.
 
-**Data & AI**  
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
+Python, PyTorch, scikit-learn, FastAPI &nbsp;·&nbsp; **[Code and results](https://github.com/KidusB9/tribe-bci)** &nbsp;·&nbsp; **[Interface demo](https://tribe-bci.onrender.com)**
 
-**Cloud & DevOps**  
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+## OMNI MESH
 
-[![Tech Radar](https://skillicons.dev/icons?i=go,python,js,ts,react,aws,gcp,kubernetes,docker,grafana,prometheus,redis,postgres,mongodb,rust,flutter,tensorflow,pytorch,kafka,spark,selenium,git,github,linux&perline=12)](https://skillicons.dev)
+An iPhone app, live on the App Store, that lets people close to each other meet, chat and call with no internet.
 
----
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/omni-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/omni-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/omni-dark.svg">
+  <img src="assets/omni-light.svg" width="100%" alt="Two phones connected directly over Bluetooth and Wi-Fi, with no server, account or internet. Profiles and posts are signed with Ed25519, chats are sealed to one person with X25519 and XSalsa20-Poly1305, and every link is encrypted by Apple Multipeer Connectivity.">
+</picture>
 
-## 📈 Development Analytics
+- **Your identity stays on your phone.** Twelve recovery words create the keys, so there is no phone number, email address or password.
+- **The manual is engineered too.** One DITA source builds a help site and two PDFs through two publishing plugins I wrote, and GitHub Actions checks every push.
 
-<div align="center">
+iOS, libsodium, DITA, XSL-FO, PowerShell &nbsp;·&nbsp; **[App Store](https://apps.apple.com/us/app/omni-mesh/id6761793813)** &nbsp;·&nbsp; **[User guide](https://kidusb9.github.io/omni-mesh-dita/)** &nbsp;·&nbsp; **[Guide source](https://github.com/KidusB9/omni-mesh-dita)**
 
-### Activity Metrics
-[![Kidus's GitHub stats](https://github-readme-stats.vercel.app/api?username=KidusB9&show_icons=true&theme=dark&include_all_commits=true&count_private=true&custom_title=Development+Velocity)](https://github.com/KidusB9)
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=KidusB9&layout=compact&theme=dark&hide=roff,procfile&exclude_repo=contributions)](https://github.com/KidusB9)
+## Kalshi quant research
 
-### Contribution Patterns
-[![GitHub Streak](https://streak-stats.demolab.com/?user=KidusB9&theme=dark&date_format=j%20M%5B%20Y%5D)](https://git.io/streak-stats)
-[![Contribution Graph](https://github-readme-activity-graph.vercel.app/graph?username=KidusB9&theme=react-dark&hide_border=true&area=true)](https://github.com/KidusB9)
+Automated trading on Kalshi, a US exchange for event contracts, run with real money and a public record.
 
-### Code Health
-[![Code Time](http://ForTheBadge.com/images/badges/winter-is-coming.svg)](https://wakatime.com/@KidusB9)
-![Lines of Code](https://img.shields.io/badge/Total_Lines-1.2M+-blueviolet?style=flat-square)
-![Project Health](https://img.shields.io/badge/Code_Health-98%25-success?style=flat-square)
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/kalshi-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/kalshi-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/kalshi-dark.svg">
+  <img src="assets/kalshi-light.svg" width="100%" alt="Brier score of my forecasts against the market price on December 30, 2026, lower is better. Trained pricing model 0.046 against 0.043, practice model 0.243 against 0.170, language model 0.156 against 0.070. The market price is better in all three.">
+</picture>
 
-### 3D Contribution Visualization
-[![3D Contributions](https://github-readme-3d-contrib-stats.vercel.app/api?username=KidusB9&theme=dark)](https://github.com/KidusB9)
+- **Evidence decides what trades.** The rule is that a strategy gets real money only once the confidence interval on its settled results is above zero.
+- **The losses are public.** The record is republished almost every day, with wins, losses and the strategies I shut off. The trading code itself is private.
 
-</div>
+Python, statistics, risk controls &nbsp;·&nbsp; **[Live record](https://kidusb9.github.io/kalshi-quant-research/)** &nbsp;·&nbsp; **[Research notes](https://github.com/KidusB9/kalshi-quant-research)**
 
----
+## Smaller projects
 
-## 🏆 Project Portfolio
+| Project | What it does | Built with |
+|:--|:--|:--|
+| **[Credit limit model](https://github.com/KidusB9/Credit-Limit-and-Default-Rate-Prediction)** | Estimates a credit limit from income, debt and credit history | Python, scikit-learn, Gradio |
+| **[DeepSeek to PDF](https://github.com/KidusB9/DeepSeek-to-PDF-Chrome-and-Firefox-Extension-for-Easy-Chat-to-PDF-Conversion)** | Browser extension that saves a DeepSeek chat as a PDF, equations included | JavaScript, KaTeX, jsPDF |
+| **[BookSphere](https://github.com/KidusB9/BookSphere)** | Searches Google Books as you type and keeps a favourites list | Angular, TypeScript |
 
-| Project | Description | Technologies | Status |
-|---------|-------------|--------------|--------|
-| **[Nebula AI](https://github.com/KidusB9/nebula-ai)** | Distributed ML training platform | Python, PyTorch, Kubernetes, GRPC | ![Active](https://img.shields.io/badge/Status-Active-brightgreen) |
-| **[Quantum Core](https://github.com/KidusB9/quantum-core)** | High-performance web framework | Rust, WASM, React, TypeScript | ![Production](https://img.shields.io/badge/Stage-Production-blue) |
-| **[StellarDB](https://github.com/KidusB9/stellar-db)** | Distributed time-series database | Go, Cassandra, Prometheus, Grafana | ![Maintained](https://img.shields.io/badge/Maintained-Yes-green) |
-
----
-
-## 🌐 Collaboration & Contact
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/kidus-v)
-[![Email](https://img.shields.io/badge/Email-Contact%20Me-critical?style=for-the-badge&logo=gmail)](mailto:kidus.ht@gmail.com)
-[![Calendar](https://img.shields.io/badge/Schedule-Meeting-blueviolet?style=for-the-badge&logo=google-calendar)](https://calendly.com/kidus-ht)
-
-**Technical Blog**: [Medium](https://medium.com/@yourprofile)  
-**Open Source Contributions**: [Contribution Map](https://github.com/KidusB9?tab=repositories)  
-**Professional Network**: [GitHub Sponsors](https://github.com/sponsors/KidusB9)
-
-</div>
-
----
-
-<div align="center">
-  
-  ![Visitor Count](https://komarev.com/ghpvc/?username=KidusB9&color=blueviolet&label=Profile+Views)
-  [![Repos Tracked](https://img.shields.io/badge/Projects-27+-blue?logo=github)](https://github.com/KidusB9?tab=repositories)
-  [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-success)](https://github.com/KidusB9/Kidus-berhanu/pulls)
-
-</div>
-
-> "The only way to go fast is to go well" - Robert C. Martin  
-> *Metrics powered by [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) • Updated: {DATE}*
+<sub>The charts are drawn from published results by [a script in this repository](assets/src/build.py). Each number's source is in [data.json](assets/src/data.json).</sub>

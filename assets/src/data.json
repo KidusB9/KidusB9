@@ -1,0 +1,30 @@
+{
+  "tribe": {
+    "source": "github.com/KidusB9/tribe-bci: results/muscle/minirocket.json (pronounced, per person); README benchmark table for imagined words",
+    "chance": 25,
+    "rows": [
+      {"name": "Said aloud, new decoder", "how": "2 face electrodes, MiniRocket", "lead": true, "mean": 95.2,
+       "people": [97.0, 99.2, 99.0, 99.2, 91.7, 90.7, 100.0, 79.0, 100.0, 96.7]},
+      {"name": "Said aloud, earlier decoder", "how": "2 face electrodes, band power", "mean": 86.0,
+       "people": [88.0, 85.8, 88.0, 96.7, 75.0, 82.4, 89.2, 73.0, 98.3, 83.3]},
+      {"name": "Only imagined", "how": "128-channel EEG, 95% interval", "mean": 27.3, "interval": [25.5, 29.1]}
+    ]
+  },
+  "omni": {
+    "source": "github.com/KidusB9/omni-mesh-dita: dita/concepts/c-identity-encryption.dita and c-architecture.dita",
+    "layers": [
+      ["Profiles and posts, signed", "Ed25519"],
+      ["Chats, sealed to one person", "X25519, XSalsa20-Poly1305"],
+      ["Every link, encrypted", "Apple Multipeer Connectivity"]
+    ]
+  },
+  "kalshi": {
+    "source": "github.com/KidusB9/kalshi-quant-research: record.json, forecast_scores",
+    "as_of": "Dec 30, 2026",
+    "rows": [
+      {"name": "Trained pricing model", "n": 852937, "mine": 0.04638, "market": 0.04281},
+      {"name": "Practice model", "n": 7646, "mine": 0.242661, "market": 0.170069},
+      {"name": "Language model", "n": 8062, "mine": 0.155753, "market": 0.070478}
+    ]
+  }
+}

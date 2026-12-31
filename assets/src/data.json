@@ -26,5 +26,14 @@
       {"name": "Practice model", "n": 7646, "mine": 0.242661, "market": 0.170069},
       {"name": "Language model", "n": 8062, "mine": 0.155753, "market": 0.070478}
     ]
+  },
+  "thrifthand": {
+    "source": "thrifthand's own guide (private repository), permission levels, December 30, 2026",
+    "steps": [["Look at", "something"], ["Save a", "new file"], ["Send, buy", "or delete"], ["Type a", "password"]],
+    "levels": [
+      {"name": "Always ask", "how": "for full control", "cells": ["go", "ask", "ask", "you"]},
+      {"name": "Important decisions", "how": "the starting level", "lead": true, "cells": ["go", "go", "ask", "you"]},
+      {"name": "Bypass", "how": "only you can switch it on", "cells": ["go", "go", "go", "you"]}
+    ]
   }
 }

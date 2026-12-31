@@ -7,7 +7,7 @@
 </picture>
 </p>
 
-I work across applied machine learning, iPhone apps and trading systems. Below are three projects, each with the evidence behind it, including the parts that don't work yet.
+I work across applied machine learning, iPhone apps and trading systems. Below are three projects you can check for yourself, including the parts that don't work yet, and the one I'm building now.
 
 **[LinkedIn](https://linkedin.com/in/kidus-v)** &nbsp;·&nbsp; **[Email](mailto:kidus.ht@gmail.com)** &nbsp;·&nbsp; **[Book a call](https://calendly.com/kidus-ht)**
 
@@ -66,6 +66,25 @@ Automated trading on Kalshi, a US exchange for event contracts, run with real mo
 
 Python, async services, WebSocket and REST feeds &nbsp;·&nbsp; **[Live record](https://kidusb9.github.io/kalshi-quant-research/)** &nbsp;·&nbsp; **[Research notes](https://github.com/KidusB9/kalshi-quant-research)**
 
+## thrifthand
+
+**Private, in development.** An assistant that does everyday computer work, from sorting files and building reports to filling in web forms. It runs a free AI model on your own computer, and companies can add a policy and an audit log.
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/thrifthand-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/thrifthand-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/thrifthand-dark.svg">
+  <img src="assets/thrifthand-light.svg" width="100%" alt="Three permission levels. Always ask: only looking goes ahead. Important decisions, the starting level: looking and saving a new file go ahead, and sending, buying or deleting asks you. Bypass: all of these go ahead. At every level, only you type passwords.">
+</picture>
+</p>
+
+- **Show it a job once.** It watches you do a task on a website or in a program, then repeats it with new details. It still gets some jobs wrong.
+- **Rehearse first.** It can run a file job on copies, so you approve the finished result before anything changes.
+- **Still being tested.** The automatic tests pass on Linux. The newest features haven't run on Windows or a Mac yet.
+
+Python, local AI models, browser automation &nbsp;·&nbsp; Built on parts of [nanobot](https://github.com/HKUDS/nanobot) and [Browser Use](https://github.com/browser-use/browser-use)
+
 ## Smaller projects
 
 | Project | What it does | Built with |
@@ -74,4 +93,4 @@ Python, async services, WebSocket and REST feeds &nbsp;·&nbsp; **[Live record](
 | **[DeepSeek to PDF](https://github.com/KidusB9/DeepSeek-to-PDF-Chrome-and-Firefox-Extension-for-Easy-Chat-to-PDF-Conversion)** | Browser extension that saves a DeepSeek chat as a PDF, equations included | JavaScript, KaTeX, jsPDF |
 | **[BookSphere](https://github.com/KidusB9/BookSphere)** | Searches Google Books as you type and keeps a favorites list | Angular, TypeScript |
 
-<sub>The charts are drawn from published results by [a script in this repository](assets/src/build.py). Each number's source is in [data.json](assets/src/data.json).</sub>
+<sub>The charts are drawn by [a script in this repository](assets/src/build.py). Each number's source is in [data.json](assets/src/data.json).</sub>

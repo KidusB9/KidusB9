@@ -288,7 +288,52 @@ def kalshi(c, narrow):
     return svg(w, h if not narrow else int(ky + 40), b, c, "Forecast accuracy against the market price")
 
 
-for name, draw in dict(header=header, tribe=tribe, omni=omni, kalshi=kalshi).items():
+# ---------------------------------------------------------------- thrifthand
+
+def cell(cx, cy, kind, size, c):
+    word = {"go": "goes ahead", "ask": "asks you", "you": "only you"}[kind]
+    w = FACE[500].width(word, size) + size * 1.3
+    h = size * 1.9
+    if kind == "go":
+        return [text(cx, cy + size * .35, word, size, c["sub"], 400, "middle")]
+    fill, stroke, ink = (c["mark"], c["mark"], c["bg"]) if kind == "ask" else ("none", c["ink"], c["ink"])
+    return [f'<rect x="{cx-w/2:.1f}" y="{cy-h/2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h/2:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>',
+            text(cx, cy + size * .35, word, size, ink, 500, "middle")]
+
+
+def thrifthand(c, narrow):
+    d = DATA["thrifthand"]
+    w = 680 if narrow else 1200
+    pad = 40 if narrow else 56
+    b = []
+    if narrow:
+        h = 672
+        b += [text(pad, 70, "You decide when it asks", 38, c["ink"], 600),
+              text(pad, 114, "Three permission levels.", 27, c["sub"])]
+        cols, head, y, step, size = [pad + 75 + i * 150 for i in range(4)], 172, 276, 142, 23
+    else:
+        h = 470
+        b += [text(pad, 74, "You decide when it asks", 36, c["ink"], 600),
+              text(pad, 112, "What happens at each kind of step, for each of the three permission levels.", 23, c["sub"])]
+        cols, head, y, step, size = [500 + i * 194 for i in range(4)], 170, 254, 78, 21
+    for x, (one, two) in zip(cols, d["steps"]):
+        b += [text(x, head, one, size, c["ink"], 500, "middle"), text(x, head + size * 1.25, two, size, c["ink"], 500, "middle")]
+    for i, r in enumerate(d["levels"]):
+        yy = y + i * step
+        if narrow:
+            b += [line(pad, yy - 36, w - pad, yy - 36, c["line"]),
+                  text(pad, yy + 4, r["name"], 28, c["ink"], 500), text(w - pad, yy + 3, r["how"], 23, c["sub"], 400, "end")]
+            cy = yy + 54
+        else:
+            b += [line(pad, yy - 38, w - pad, yy - 38, c["line"]),
+                  text(pad, yy - 3, r["name"], 24, c["ink"], 500), text(pad, yy + 24, r["how"], 20, c["sub"])]
+            cy = yy + 3
+        for x, kind in zip(cols, r["cells"]):
+            b += cell(x, cy, kind, size, c)
+    return svg(w, h, b, c, "thrifthand permission levels")
+
+
+for name, draw in dict(header=header, tribe=tribe, omni=omni, kalshi=kalshi, thrifthand=thrifthand).items():
     for theme, colours in THEMES.items():
         for narrow in (False, True):
             f = OUT / f'{name}-{theme}{"-phone" if narrow else ""}.svg'

@@ -11,8 +11,6 @@ plex-sans-400.ttf, plex-sans-500.ttf and plex-sans-600.ttf.
 Numbers come from data.json, which names the source of each one.
 """
 import json
-import math
-import random
 import sys
 from pathlib import Path
 
@@ -91,58 +89,40 @@ def svg(w, h, body, c, title, style=""):
 
 # ---------------------------------------------------------------- header
 
-def funnel(x0, x1, mid, amp, c, dot_r):
-    """A running average and its 95% interval closing in as evidence adds up.
-
-    Simulated, for illustration: 260 draws with a fixed seed.
-    """
-    rng = random.Random(41)
-    n, total, sq, pts = 260, 0.0, 0.0, []
-    for i in range(1, n + 1):
-        v = rng.gauss(0, 1)
-        total += v
-        sq += v * v
-        if i >= 4:
-            m = total / i
-            sd = math.sqrt(max(sq / i - m * m, 0.25))
-            half = 1.96 * sd / math.sqrt(i)
-            t = (i - 4) / (n - 4)
-            pts.append((x0 + (x1 - x0) * t ** 0.8, v, m, half))
-    y = lambda v: mid - max(-1.55, min(1.55, v)) * amp
-    up = " ".join(f"{x:.1f},{y(m+h):.1f}" for x, _, m, h in pts)
-    dn = " ".join(f"{x:.1f},{y(m-h):.1f}" for x, _, m, h in reversed(pts))
-    mean = " ".join(f"{x:.1f},{y(m):.1f}" for x, _, m, _ in pts)
-    b = [f'<polygon points="{up} {dn}" fill="{c["wash"]}"/>']
-    b += [dot(x, y(v * 0.62), dot_r, c["dot"], 0.55) for x, v, _, _ in pts]
-    b.append(f'<polyline points="{mean}" fill="none" stroke="{c["mark"]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
-    x, _, m, _ = pts[-1]
-    b.append(dot(x, y(m), dot_r * 2.6, c["mark"], stroke=c["bg"]))
-    return b
-
-
 def header(c, narrow):
-    w, h = (680, 640) if narrow else (1200, 440)
+    facts = DATA["header"]["facts"]
+    w = 680 if narrow else 1200
     pad = 40 if narrow else 56
     b = []
     if narrow:
+        h = 1010
         b += [text(pad, 104, "Kidus Berhanu", 74, c["ink"], 600),
-              text(pad, 156, "Senior Systems Engineer", 34, c["sub"]),
-              text(pad, 226, "I build systems, then publish", 36, c["ink"], 500),
-              text(pad, 272, "how well they hold up.", 36, c["ink"], 500)]
-        chart, mid, amp, r = (pad, w - pad - 10), 460, 88, 3.6
+              text(pad, 154, "Senior Systems Engineer", 34, c["sub"]),
+              text(pad, 222, "I build AI, iPhone and trading", 34, c["ink"], 500),
+              text(pad, 266, "software, and publish how well", 34, c["ink"], 500),
+              text(pad, 310, "it works.", 34, c["ink"], 500)]
+        y = 352
+        for f in facts:
+            b += [line(pad, y, w - pad, y, c["line"]),
+                  text(pad, y + 78, f["figure"], 60, c["mark"], 600),
+                  text(pad, y + 120, f["label"][0] + " " + f["label"][1], 26, c["ink"]),
+                  text(pad, y + 154, f["label"][2], 26, c["ink"]),
+                  text(pad, y + 190, f["project"], 25, c["sub"])]
+            y += 216
     else:
+        h = 470
         b += [text(pad, 118, "Kidus Berhanu", 84, c["ink"], 600),
-              text(pad, 168, "Senior Systems Engineer", 32, c["sub"]),
-              text(w - pad, 124, "I build systems,", 28, c["ink"], 500, "end"),
-              text(w - pad, 164, "then publish how well they hold up.", 28, c["ink"], 500, "end")]
-        chart, mid, amp, r = (pad, w - pad - 10), 306, 70, 3.6
-    b += funnel(*chart, mid, amp, c, r)
-    top = 300 if narrow else 190
-    b.append(f'<svg x="2" y="{top}" width="{w-4}" height="{h-top-16}" overflow="hidden">'
-             f'<rect class="wipe" width="{w}" height="{h}" fill="{c["bg"]}" transform="translate({w} 0)"/></svg>')
-    style = ("<style>@keyframes wipe{from{transform:translateX(0)}to{transform:translateX(%dpx)}}"
-             "@media (prefers-reduced-motion:no-preference){.wipe{animation:wipe 2.6s cubic-bezier(.3,0,.3,1) both}}</style>" % w)
-    return svg(w, h, b, c, "Kidus Berhanu, Senior Systems Engineer", style)
+              text(pad, 166, "Senior Systems Engineer", 32, c["sub"]),
+              text(pad, 226, "I build AI, iPhone and trading software, and publish how well it works.", 28, c["ink"], 500)]
+        gap = 40
+        cw = (w - 2 * pad - 2 * gap) / 3
+        for i, f in enumerate(facts):
+            x = pad + i * (cw + gap)
+            b += [line(x, 266, x + cw, 266, c["line"]),
+                  text(x, 330, f["figure"], 56, c["mark"], 600)]
+            b += [text(x, 364 + k * 27, t, 20, c["ink"]) for k, t in enumerate((f["label"][0] + " " + f["label"][1], f["label"][2]))]
+            b.append(text(x, 428, f["project"], 20, c["sub"]))
+    return svg(w, h, b, c, "Kidus Berhanu, Senior Systems Engineer")
 
 
 # ---------------------------------------------------------------- TRIBE BCI
@@ -154,13 +134,14 @@ def tribe(c, narrow):
     pad = 40 if narrow else 56
     b = []
     if narrow:
-        b += [text(pad, 70, "Which of four words was it?", 38, c["ink"], 600),
-              text(pad, 114, "Tested on a day the model never saw.", 27, c["sub"]),
-              text(pad, 150, "One dot per person, 10 people.", 27, c["sub"])]
-        x0, x1, y, step, h = pad + 6, w - pad - 6, 268, 138, 660
+        b += [text(pad, 70, "It picks the right word 95% of", 38, c["ink"], 600),
+              text(pad, 116, "the time", 38, c["ink"], 600),
+              text(pad, 160, "Four possible words, so guessing gets 25%.", 27, c["sub"]),
+              text(pad, 196, "Dots are people, the line is their average.", 27, c["sub"])]
+        x0, x1, y, step, h = pad + 6, w - pad - 6, 316, 138, 706
     else:
-        b += [text(pad, 74, "Which of four words was it?", 36, c["ink"], 600),
-              text(pad, 112, "Tested on a recording day the model never saw. One dot per person, 10 people.", 23, c["sub"])]
+        b += [text(pad, 74, "It picks the right word 95% of the time", 36, c["ink"], 600),
+              text(pad, 112, "There are four possible words, so guessing gets 25%. Dots are people, the line is their average.", 23, c["sub"])]
         x0, x1, y, step, h = 440, 1010, 200, 84, 486
     X = lambda v: x0 + (x1 - x0) * v / 100
     first, last = y, y + step * (len(rows) - 1)
@@ -169,7 +150,7 @@ def tribe(c, narrow):
     spans = [(y + i * step - 24, y + i * step + 24) for i in range(len(rows))] if narrow else [(top, bottom)]
     b += [line(X(d["chance"]), t, X(d["chance"]), u, c["sub"], 2.5, "3 6") for t, u in spans]
     small = 25 if narrow else 20
-    b.append(text(X(25), bottom + small + 6, "chance, 25%", small, c["sub"], 400, "middle"))
+    b.append(text(X(25), bottom + small + 6, "guessing, 25%", small, c["sub"], 400, "middle"))
     b.append(text(X(100), bottom + small + 6, "100%", small, c["sub"], 400, "end" if narrow else "middle"))
     for i, r in enumerate(rows):
         yy = y + i * step
@@ -185,9 +166,6 @@ def tribe(c, narrow):
             b.append(text(w - pad, yy + 13, f'{r["mean"]:.1f}%', 36, col, 600, "end"))
         if "people" in r:
             b += [dot(X(v), yy, 8, c["mark"] if hot else c["dot"], 0.45) for v in r["people"]]
-        else:
-            lo, hi = r["interval"]
-            b.append(f'<rect x="{X(lo):.1f}" y="{yy-8}" width="{X(hi)-X(lo):.1f}" height="16" rx="8" fill="{c["dot"]}" fill-opacity=".45"/>')
         b.append(line(X(r["mean"]), yy - 17, X(r["mean"]), yy + 17, col, 5))
     return svg(w, h, b, c, "TRIBE BCI results")
 
@@ -214,8 +192,8 @@ def omni(c, narrow):
     right = [("in", 52, .72), ("out", 90, .6), ("in", 128, .5), ("out", 166, .78)]
     if narrow:
         h = 740
-        b += [text(pad, 70, "Phone to phone, nothing between", 38, c["ink"], 600),
-              text(pad, 114, "No server, no account, no internet.", 27, c["sub"])]
+        b += [text(pad, 70, "Two phones talk directly", 38, c["ink"], 600),
+              text(pad, 114, "No internet, no server and no account.", 27, c["sub"])]
         pw, ph, py = 150, 232, 156
         b += phone(pad + 20, py, pw, ph, c, left) + phone(w - pad - 20 - pw, py, pw, ph, c, right)
         a, z, my = pad + 20 + pw + 16, w - pad - 20 - pw - 16, py + ph / 2
@@ -230,8 +208,8 @@ def omni(c, narrow):
             y += 98
     else:
         h = 440
-        b += [text(pad, 74, "Phone to phone, nothing between", 36, c["ink"], 600),
-              text(pad, 112, "No server, no account, no internet.", 23, c["sub"])]
+        b += [text(pad, 74, "Two phones talk directly, with no server between them", 36, c["ink"], 600),
+              text(pad, 112, "It needs no internet and no account. This is how what you send is protected:", 23, c["sub"])]
         pw, ph, py = 150, 232, 160
         lx, rx = pad, w - pad - pw
         b += phone(lx, py, pw, ph, c, left) + phone(rx, py, pw, ph, c, right)
@@ -253,39 +231,38 @@ def kalshi(c, narrow):
     top_v = 0.25
     b = []
     if narrow:
-        h = 740
-        b += [text(pad, 70, "Do my forecasts beat the market?", 38, c["ink"], 600),
-              text(pad, 114, "Not yet, so none of them trades.", 27, c["sub"]),
-              text(pad, 150, f'Brier score, lower is better. {d["as_of"]}.', 27, c["sub"])]
-        x0, x1, y, step = pad + 10, w - pad - 10, 288, 140
+        h = 836
+        b += [text(pad, 70, "The market still forecasts", 38, c["ink"], 600),
+              text(pad, 116, "better than my models", 38, c["ink"], 600),
+              text(pad, 160, "So none of these models trades real money.", 27, c["sub"]),
+              text(pad, 196, "Average error, so a shorter bar is better.", 27, c["sub"])]
+        x0, x1, y, step, size, ky = pad, w - pad - 90, 310, 164, 25, 250
     else:
-        h = 470
-        b += [text(pad, 74, "Do my forecasts beat the market?", 36, c["ink"], 600),
-              text(pad, 112, f'Not yet, so none of them trades. Brier score, lower is better. {d["as_of"]}.', 23, c["sub"])]
-        x0, x1, y, step = 440, 1130, 208, 84
+        h = 560
+        b += [text(pad, 74, "The market still forecasts better than my models", 36, c["ink"], 600),
+              text(pad, 112, "So none of these models trades real money. Bars show the average error: shorter is better.", 23, c["sub"])]
+        x0, x1, y, step, size, ky = 440, 1060, 218, 104, 20, 160
     X = lambda v: x0 + (x1 - x0) * v / top_v
-    size = 25 if narrow else 20
-    bottom = y + step * (len(rows) - 1) + (40 if narrow else 44)
+    kx = x0
+    for word, col in (("market price", c["dot"]), ("my model", c["mark"])):
+        b += [f'<rect x="{kx:.1f}" y="{ky-size*.75:.1f}" width="{size:.1f}" height="{size*.8:.1f}" rx="3" fill="{col}"/>',
+              text(kx + size * 1.45, ky, word, size, c["sub"])]
+        kx += size * 1.45 + FACE[400].width(word, size) + 34
     for i, r in enumerate(rows):
         yy = y + i * step
-        b.append(line(x0, yy, x1, yy, c["line"], 1.5))
         if narrow:
-            b.append(text(pad, yy - 56, r["name"], 28, c["ink"], 500))
-            b.append(text(w - pad, yy - 56, f'{r["n"]:,} scored', 25, c["sub"], 400, "end"))
+            b += [text(pad, yy, r["name"], 28, c["ink"], 500), text(w - pad, yy, f'{r["n"]:,} forecasts', 25, c["sub"], 400, "end")]
+            t, bh = yy + 20, 34
         else:
-            b.append(text(pad, yy - 3, r["name"], 24, c["ink"], 500))
-            b.append(text(pad, yy + 24, f'{r["n"]:,} forecasts scored', 20, c["sub"]))
-        m, k = X(r["mine"]), X(r["market"])
-        b += [line(k, yy, m, yy, c["mark"], 5), dot(k, yy, 10, c["ink"]), dot(m, yy, 10, c["mark"])]
-        tight = abs(m - k) < 120
-        b.append(text(k - (2 if tight else 0), yy - 20, f'{r["market"]:.3f}', size, c["ink"], 500, "end" if tight else "middle"))
-        half = FACE[600].width("0.000", size) / 2
-        b.append(text(m + 2 if tight else min(m, w - pad - half), yy - 20, f'{r["mine"]:.3f}', size, c["mark"], 600, "start" if tight else "middle"))
-    ky = bottom + 22
-    b += [dot(x0 + 8, ky - 7, 9, c["ink"]), text(x0 + 26, ky, "market price", size, c["sub"])]
-    off = 26 + FACE[400].width("market price", size) + 34
-    b += [dot(x0 + 8 + off, ky - 7, 9, c["mark"]), text(x0 + 26 + off, ky, "my forecast", size, c["sub"])]
-    return svg(w, h if not narrow else int(ky + 40), b, c, "Forecast accuracy against the market price")
+            b += [text(pad, yy - 2, r["name"], 24, c["ink"], 500), text(pad, yy + 23, r["how"], 20, c["sub"]),
+                  text(pad, yy + 47, f'{r["n"]:,} forecasts', 20, c["sub"])]
+            t, bh = yy - 20, 28
+        for k, (v, col, wt, ink) in enumerate(((r["market"], c["dot"], 500, c["ink"]), (r["mine"], c["mark"], 600, c["mark"]))):
+            top = t + k * (bh + 4)
+            b += [f'<rect x="{x0}" y="{top}" width="{X(v)-x0:.1f}" height="{bh}" rx="4" fill="{col}"/>',
+                  text(X(v) + 12, top + bh / 2 + size * .36, f"{v:.3f}", size, ink, wt)]
+    b.append(text(pad, h - 34, f'Brier score, the usual measure of forecast error, on {d["as_of"]}.' if not narrow else f'Brier score, {d["as_of"]}.', 25 if narrow else 20, c["sub"]))
+    return svg(w, h, b, c, "Forecast error of the market price and of my models")
 
 
 # ---------------------------------------------------------------- thrifthand
@@ -308,12 +285,12 @@ def thrifthand(c, narrow):
     b = []
     if narrow:
         h = 672
-        b += [text(pad, 70, "You decide when it asks", 38, c["ink"], 600),
+        b += [text(pad, 70, "You decide when it asks first", 38, c["ink"], 600),
               text(pad, 114, "Three permission levels.", 27, c["sub"])]
         cols, head, y, step, size = [pad + 75 + i * 150 for i in range(4)], 172, 276, 142, 23
     else:
         h = 470
-        b += [text(pad, 74, "You decide when it asks", 36, c["ink"], 600),
+        b += [text(pad, 74, "You decide when it asks first", 36, c["ink"], 600),
               text(pad, 112, "What happens at each kind of step, for each of the three permission levels.", 23, c["sub"])]
         cols, head, y, step, size = [500 + i * 194 for i in range(4)], 170, 254, 78, 21
     for x, (one, two) in zip(cols, d["steps"]):

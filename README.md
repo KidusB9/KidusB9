@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/header-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Kidus Berhanu, Senior Systems Engineer. I build systems, then publish how well they hold up. Illustration: a running average settling as evidence adds up.">
+  <img src="assets/header-light.svg" width="100%" alt="Kidus Berhanu, Senior Systems Engineer. I build AI, iPhone and trading software, and publish how well it works. TRIBE BCI: 95.2% accuracy telling four spoken words apart, using two face sensors, tested on 10 people. OMNI MESH, on the App Store: 0 servers needed for people nearby to chat and call from their iPhones. Kalshi: 1,004 real-money trading positions in my public record, losses included, to December 30, 2026.">
 </picture>
 </p>
 
@@ -20,11 +20,11 @@ Low-cost communication tools for people who cannot speak. Two stick-on electrode
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tribe-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/tribe-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/tribe-dark.svg">
-  <img src="assets/tribe-light.svg" width="100%" alt="Accuracy at telling four words apart on a recording day the model never saw, 10 people, chance 25%. Said aloud with two face electrodes: 95.2% with the new decoder, 86.0% with the earlier one. Only imagined, with a 128-channel EEG cap: 27.3%, close to chance.">
+  <img src="assets/tribe-light.svg" width="100%" alt="It picks the right word 95% of the time. There are four possible words, so guessing gets 25%. Said aloud, read by 2 sensors beside the mouth: 95.2% with the new method and 86.0% with the old one, on average over 10 people. Only imagined, with a 128-sensor brain cap: 27.3%, close to guessing.">
 </picture>
 </p>
 
-- **Yes or no answers are right 99.0% of the time**, on recordings from 10 people in a public dataset. It hasn't been tested live with patients yet.
+- **Yes or no answers are right 99.0% of the time**, on recordings from 10 people in a public dataset, always from a day the system hadn't seen. It hasn't been tested live with patients yet.
 - **I corrected my own results.** Two evaluation errors had inflated the early numbers, so I fixed both and kept the [old tables](https://github.com/KidusB9/tribe-bci/blob/main/docs/EARLIER_RESULTS.md) on record.
 - **Built on open work.** It grew from Meta's TRIBE v2 code. The decoders, speller and benchmark in `reverse_bci/` are mine.
 
@@ -39,11 +39,11 @@ An iPhone app, live on the App Store, that lets people close to each other meet,
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/omni-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/omni-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/omni-dark.svg">
-  <img src="assets/omni-light.svg" width="100%" alt="Two phones connected directly over Bluetooth and Wi-Fi, with no server, account or internet. Profiles and posts are signed with Ed25519, chats are sealed to one person with X25519 and XSalsa20-Poly1305, and every link is encrypted by Apple Multipeer Connectivity.">
+  <img src="assets/omni-light.svg" width="100%" alt="Two phones talk directly over Bluetooth and Wi-Fi, with no server, internet or account. Profiles and posts are signed, to prove who wrote them. Only the other person can read a chat. Every connection between the two phones is encrypted.">
 </picture>
 </p>
 
-- **Your identity stays on your phone.** Twelve recovery words create the keys, so there is no phone number, email address or password.
+- **Your identity stays on your phone.** Twelve recovery words create the keys, so there is no phone number, email address or password. Posts are signed with Ed25519, and chats are sealed with X25519 and XSalsa20-Poly1305.
 - **The manual is engineered too.** One DITA source builds a help site and two PDFs through two publishing plugins I wrote, and GitHub Actions checks every push.
 
 iOS, libsodium, DITA, XSL-FO, PowerShell &nbsp;·&nbsp; **[App Store](https://apps.apple.com/us/app/omni-mesh/id6761793813)** &nbsp;·&nbsp; **[User guide](https://kidusb9.github.io/omni-mesh-dita/)** &nbsp;·&nbsp; **[Guide source](https://github.com/KidusB9/omni-mesh-dita)**
@@ -57,11 +57,11 @@ Automated trading on Kalshi, a US exchange for event contracts, run with real mo
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/kalshi-dark-phone.svg">
   <source media="(max-width: 600px)" srcset="assets/kalshi-light-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/kalshi-dark.svg">
-  <img src="assets/kalshi-light.svg" width="100%" alt="Brier score of my forecasts against the market price on December 30, 2026, lower is better. Trained pricing model 0.046 against 0.043, practice model 0.243 against 0.170, language model 0.156 against 0.070. The market price is better in all three.">
+  <img src="assets/kalshi-light.svg" width="100%" alt="The market still forecasts better than my models. Average error on December 30, 2026, where lower is better. Trained pricing model: 0.046, market 0.043. Practice model: 0.243, market 0.170. Language model: 0.156, market 0.070.">
 </picture>
 </p>
 
-- **Evidence decides what trades.** The rule is that a strategy gets real money only once the confidence interval on its settled results is above zero.
+- **Evidence decides what trades.** The rule is that a strategy gets real money only once its settled results show a gain that is unlikely to be luck, meaning a confidence interval above zero.
 - **The losses are public.** The record is republished almost every day, with wins, losses and the strategies I shut off. The trading code itself is private.
 
 Python, async services, WebSocket and REST feeds &nbsp;·&nbsp; **[Live record](https://kidusb9.github.io/kalshi-quant-research/)** &nbsp;·&nbsp; **[Research notes](https://github.com/KidusB9/kalshi-quant-research)**
